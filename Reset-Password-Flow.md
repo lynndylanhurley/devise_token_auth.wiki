@@ -1,3 +1,5 @@
+This accompanies the discussion in [issue #604](https://github.com/lynndylanhurley/devise_token_auth/issues/604).
+
 This is the overall workflow for a User to reset their password:
 
 - user goes to a page on the front end site which contains a form with a single text field, they type their email address into this field and click a button to submit the form
