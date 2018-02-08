@@ -3,7 +3,8 @@
 
 ```ruby
 
-# create migration by running a command like this: `rails g AddTokensToUsers provider:string uid:string tokens:text`
+  # create migration by running a command like this: 
+  # `rails g AddTokensToUsers provider:string uid:string tokens:text`
 
   def up
     add_column :users, :provider, :string, null: false, default: 'email'
