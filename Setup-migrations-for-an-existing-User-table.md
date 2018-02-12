@@ -4,7 +4,7 @@
 ```ruby
 
   # create migration by running a command like this (where `User` is your USER_CLASS table): 
-  # `rails g AddTokensToUsers provider:string uid:string tokens:text`
+  # `rails g migration AddTokensToUsers provider:string uid:string tokens:text`
 
   def up
     add_column :users, :provider, :string, null: false, default: 'email'
