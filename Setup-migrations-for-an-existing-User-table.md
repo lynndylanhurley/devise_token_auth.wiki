@@ -27,7 +27,7 @@
       user.save!
     end
 
-    # to speed lookups to these columns:
+    # to speed up lookups to these columns:
     add_index :users, [:uid, :provider], unique: true
   end
 
