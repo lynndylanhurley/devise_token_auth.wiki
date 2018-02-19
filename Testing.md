@@ -1,10 +1,11 @@
 ## Testing With Rspec
 
-### Request Specs
+### (a) General Request Specs
 
 Below are some generic examples which may assist in helping you devise (pun intended) your own tests:
 
 ```ruby
+# I've called it authentication_test_spec.rb and placed it in the spec/requests folder
 require 'rails_helper'
 include ActionController::RespondWith
 
@@ -107,5 +108,42 @@ describe "Whether access is ocurring properly", type: :request do
                     }
       auth_params
   end
+end
+```
+
+### (b) How to create an authorisation header from Scratch
+
+```ruby
+require 'rails_helper'
+include ActionController::RespondWith
+
+def create_auth_header_from_scratch
+      # You need to set up factory bot to use this method
+    @current_user = FactoryBot.create(:user)        
+      # create client id and token
+    client_id = SecureRandom.urlsafe_base64(nil, false)
+    token     = SecureRandom.urlsafe_base64(nil, false)
+
+      # store client + token in user's token hash
+    @current_user.tokens[client_id] = {
+      token: BCrypt::Password.create(token),
+      expiry: (Time.now + 1.day).to_i
+    }
+
+      # Now we have to pretend like an API user has already logged in.
+      # (When the user actually logs in, the server will send the user 
+      # - assuming that the user has  correctly and successfully logged in
+      # - four auth headers. We are to then use these headers to access
+      # things which are typically restricted
+      # The following assumes that the user has received those headers
+      # and that they are then using those headers to make a request
+      
+    new_auth_header = @current_user.build_auth_header(token, client_id)
+
+    puts "This is the new auth header"
+    puts "#{new_auth_header}"
+
+    # update response with the header that will be required by the next request
+    puts "#{response.headers.merge!(new_auth_header)}"
 end
 ```
