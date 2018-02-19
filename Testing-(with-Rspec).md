@@ -147,3 +147,8 @@ def create_auth_header_from_scratch
     puts "#{response.headers.merge!(new_auth_header)}"
 end
 ```
+
+### Further Examples of Request Specs
+
+* https://gist.github.com/blaze182/3a59a6af8c6a7aaff7bf5f8078a5f2b6
+* https://gist.github.com/niinyarko/f146f24a50125d55396f63043a2696e7
