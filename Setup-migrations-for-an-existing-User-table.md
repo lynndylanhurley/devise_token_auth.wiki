@@ -12,7 +12,7 @@
     add_column :users, :tokens, :text
 
     # if your existing User model does not have an existing **encrypted_password** column uncomment below line.
-    # add_column :users, :encrypted_password, :null => false, :default => ""
+    # add_column :users, :encrypted_password, :string, :null => false, :default => ""
 
     # the following will update your models so that when you run your migration
 
