@@ -2,7 +2,7 @@
 
 ### Controller Specs
 
-Authorizing a user in a controller spec is an easy 2-part change:
+Authorizing a user in a controller spec is an easy 2-part process:
 
 Step 1 - Include the Devise test helpers into your controller specs [as per usual](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec)#controller-specs):
 
@@ -19,7 +19,7 @@ RSpec.configure do
 end
 ```
 
-Step 2 - Add a valid auth token to your request (assuming you already [have a user factory setup](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec)#controller-tests-minitest)):
+Step 2 - Add a valid auth token to your request in a before block (assuming you already [have a user factory setup with FactoryBot](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec)#controller-tests-minitest)):
 
 **spec/controllers/my_controller_spec.rb:**
 ```ruby
@@ -27,7 +27,10 @@ describe "MyController#update" do
   describe "when client is authorized" do
     let(:user) { FactoryBot.create(:user) }
     before { request.headers.merge!(user.create_new_auth_token) }
-    [...]
+
+    it "allows access to something!" do
+      [...]
+    end
   end
 end
 ```
