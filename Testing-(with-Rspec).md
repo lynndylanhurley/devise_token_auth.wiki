@@ -23,7 +23,7 @@ Step 2 - Add a valid auth token to your request in a before block (assuming you 
 
 **spec/controllers/my_controller_spec.rb:**
 ```ruby
-describe "MyController#update" do
+RSpec.describe "MyController#update" do
   describe "when client is authorized" do
     let(:user) { FactoryBot.create(:user) }
     before { request.headers.merge!(user.create_new_auth_token) }
