@@ -1,6 +1,38 @@
 ## Testing With Rspec
 
-### (a) General Request Specs
+### Controller Specs
+
+Authorizing a user in a controller spec is an easy 2-part change:
+
+Step 1 - Include the Devise test helpers into your controller specs [as per usual](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec)#controller-specs):
+
+**spec/support/rails_helper.rb:**
+```ruby
+[...]
+require 'rspec/rails'
+# Add additional requires below this line. Rails is not loaded until this point!
+require 'devise'
+
+RSpec.configure do
+  [...]
+  config.include Devise::Test::ControllerHelpers, type: :controller
+end
+```
+
+Step 2 - Add a valid auth token to your request (assuming you already [have a user factory setup](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec)#controller-tests-minitest)):
+
+**spec/controllers/my_controller_spec.rb:**
+```ruby
+describe "MyController#update" do
+  describe "when client is authorized" do
+    let(:user) { FactoryBot.create(:user) }
+    before { request.headers.merge!(user.create_new_auth_token) }
+    [...]
+  end
+end
+```
+
+### General Request Specs
 
 Below are some generic examples which may assist in helping you devise (pun intended) your own tests:
 
@@ -111,7 +143,7 @@ describe "Whether access is ocurring properly", type: :request do
 end
 ```
 
-### (b) How to create an authorisation header from Scratch
+### How to create an authorisation header from Scratch
 
 ```ruby
 require 'rails_helper'
