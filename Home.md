@@ -1,1 +1,1 @@
-Welcome to the devise_token_auth wiki!
+Go to the [docs](https://devise-token-auth.gitbook.io/devise-token-auth/)
